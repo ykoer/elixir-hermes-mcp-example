@@ -8,6 +8,10 @@ defmodule HermesMcpExample.Application do
   @impl true
   def start(_type, _args) do
     children = [
+      # Start the Hermes registry before MCP servers
+      Hermes.Server.Registry,
+      # Start the MCP server
+      {HermesMcpExample.MCPServer, transport: :streamable_http},
       HermesMcpExampleWeb.Telemetry,
       {DNSCluster, query: Application.get_env(:hermes_mcp_example, :dns_cluster_query) || :ignore},
       {Phoenix.PubSub, name: HermesMcpExample.PubSub},

@@ -20,6 +20,12 @@ defmodule HermesMcpExampleWeb.Router do
     get "/", PageController, :home
   end
 
+  # MCP server endpoint
+  scope "/" do
+    forward "/mcp", Hermes.Server.Transport.StreamableHTTP.Plug, server: HermesMcpExample.MCPServer
+  end
+
+
   # Other scopes may use custom stacks.
   # scope "/api", HermesMcpExampleWeb do
   #   pipe_through :api
